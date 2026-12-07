@@ -31,7 +31,7 @@
       "name": "Posts",
       "folder": "posts",
       "linkBasePath": "/posts/",
-      "template": "---\ntitle: \"{{title}}\"\npubDatetime: {{date}}\nauthor: \"\"\nmodDatetime: \"\"\nslug: \"\"\nfeatured: false\ndraft: true\nogImage: \"\"\ntags: []\nproject: \"\"\ndescription: \"\"\ntimezone: \"\"\ncanonicalURL: \"\"\n---\n",
+      "template": "---\ntitle: \"{{title}}\"\nauthor: \"Anthony Marriott\"\npubDatetime: {{date}}\nfeatured: false\ndraft: true\ntags: []\nproject: \"\"\ndescription: \"\"\n---\n",
       "enabled": true,
       "creationMode": "file",
       "indexFileName": "index",

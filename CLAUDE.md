@@ -22,6 +22,35 @@ Astro theme (v7.2.x). Theme updates are pulled from upstream, so keep our diffs 
 - `projects` — portfolio projects, shown as tiles at `/projects` with a page each at
   `/projects/<slug>` listing linked posts.
 
+## Blog posts
+
+Every post uses one of two structures; projects have a third. Templates live in `src/content/_templates/` (Obsidian core
+Templates plugin: create the note with Vault CMS for the frontmatter, then "Templates: Insert template" for the body).
+`src/content/posts/obsidian-to-portfolio.md` is the reference build log.
+
+- **Build log** (things I built): `## TL;DR` (table: Goal, Timebox, then optional stack rows such as
+  Framework, Content/Data, Hosting, Toolchain, then Result) → `## Architecture`
+  → `## How to` (numbered `###` steps with code) → `## Gotchas` (callouts) → `## What's next`.
+- **Opinion**: `## TL;DR` (one `[!TIP]` callout with the take) → `## Context` → `## The take` →
+  `## What I'd do`.
+- **Project** (`projects/` body, not a post): intro line → `## Stack` → `## How it works` (Mermaid)
+  → `## Status`. Progress goes in posts linked with `project:`, not in the project page.
+
+Conventions for both:
+
+- **Diagrams: always Mermaid** (```` ```mermaid ````), never ASCII art or images of diagrams.
+  Rendered client-side by `src/custom/BodyEnd.astro`; Obsidian renders them natively too.
+- **Callouts:** Obsidian syntax, `> [!TIP]`, `> [!NOTE]`, `> [!WARNING] Title`.
+- **Code:** fenced with a language; add `file="path"` for file excerpts; show fixes with
+  `// [!code --]` / `// [!code ++]`.
+- **Images:** `src/assets/images/posts/<slug>/`, linked with relative paths
+  (`../../assets/images/posts/<slug>/x.png`) so they work in Obsidian and Astro. No `@/` alias.
+  Check every screenshot for personal data (phone, email, tokens, other sessions) before committing:
+  the repo is public.
+- **Voice:** first person, concise, bullets over paragraphs, light humour. British spelling.
+- **Frontmatter:** set `project: <slug>` when the post is an update on a project. Add 3–5 lowercase,
+  hyphenated `tags`, reusing existing ones where possible (check `/tags/`).
+
 ## Customisation rules
 
 - Prefer new files, and the slots in `src/custom/`, over editing theme files.
