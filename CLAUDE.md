@@ -28,9 +28,11 @@ Every post uses one of two structures; projects have a third. Templates live in 
 Templates plugin: create the note with Vault CMS for the frontmatter, then "Templates: Insert template" for the body).
 `src/content/posts/obsidian-to-portfolio.md` is the reference build log.
 
-- **Build log** (things I built): `## TL;DR` (table: Goal, Timebox, then optional stack rows such as
+- **Build log** (things I built): intro (2–3 loose lines that make the whole point, key
+  sentence in bold; most readers stop here) → `## TL;DR` (table: Goal, Timebox, then optional stack rows such as
   Framework, Content/Data, Hosting, Toolchain, then Result) → `## Architecture`
-  → `## How to` (numbered `###` steps with code) → `## Gotchas` (callouts) → `## What's next`.
+  → `## How to` (numbered `###` steps with code) → `## Gotchas` (callouts) → `## What's next`. Add a
+  day-to-day usage section after How to when the thing has a routine workflow.
 - **Opinion**: `## TL;DR` (one `[!TIP]` callout with the take) → `## Context` → `## The take` →
   `## What I'd do`.
 - **Project** (`projects/` body, not a post): intro line → `## Stack` → `## How it works` (Mermaid)
@@ -43,8 +45,11 @@ Conventions for both:
 - **Callouts:** Obsidian syntax, `> [!TIP]`, `> [!NOTE]`, `> [!WARNING] Title`.
 - **Code:** fenced with a language; add `file="path"` for file excerpts; show fixes with
   `// [!code --]` / `// [!code ++]`.
-- **Images:** `src/assets/images/posts/<slug>/`, linked with relative paths
-  (`../../assets/images/posts/<slug>/x.png`) so they work in Obsidian and Astro. No `@/` alias.
+- **Images:** inside the vault, in the `attachments/` folder next to the note
+  (`src/content/posts/attachments/`), linked as `![alt](attachments/x.png)`. That's Obsidian's own
+  paste behaviour (Vault CMS sets it in `.obsidian/app.json`), so it renders in Obsidian, shows as
+  the tile cover, and Astro optimises it. Never link outside `src/content/` (Obsidian can't see it)
+  and no `@/` alias. Give images descriptive names: `attachments/` is shared by all posts.
   Check every screenshot for personal data (phone, email, tokens, other sessions) before committing:
   the repo is public.
 - **Voice:** first person, concise, bullets over paragraphs, light humour. British spelling.

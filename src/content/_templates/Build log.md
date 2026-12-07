@@ -1,3 +1,6 @@
+Two or three loose lines that make the whole point. Most people only read this far: what I
+built, why, and the one thing that makes it worth reading. **Bold the key sentence.**
+
 ## TL;DR
 
 |               |                                        |
@@ -10,7 +13,7 @@
 | **Toolchain** | Build tools, AI pair (delete if n/a)   |
 | **Result**    | Link or one-line outcome               |
 
-![Screenshot of the result](../../assets/images/posts/SLUG/result.png)
+![Screenshot of the result](attachments/result.png)
 
 ## Architecture
 

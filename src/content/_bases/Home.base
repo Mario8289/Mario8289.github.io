@@ -1,4 +1,8 @@
-defaultView: "Pages"
+defaultView: Posts
+filters:
+  or:
+    - file.ext == "md"
+    - file.ext == "mdx"
 formulas:
   Slug: |-
     if(file.folder == "posts", "/posts/" + file.name.replace(".md", ""), 
@@ -21,72 +25,69 @@ formulas:
         "root"
       )
     )
-
-filters:
-  or:
-    - file.ext == "md"
-    - file.ext == "mdx"
-
 properties:
-  "file.fullname":
+  file.fullname:
     displayName: Full File Name
-  "file.name":
+  file.name:
     displayName: File Name
-  "formula.Slug":
+  formula.Slug:
     displayName: Path
-  "note.date":
+  note.date:
     displayName: Date
-  "note.description":
+  note.description:
     displayName: Description
-  "note.draft":
+  note.draft:
     displayName: Draft
-  "note.pubDate":
+  note.pubDate:
     displayName: Date
-  "note.pubDatetime":
+  note.pubDatetime:
     displayName: PubDatetime
-  "note.tags":
+  note.tags:
     displayName: Tags
-  "note.title":
+  note.title:
     displayName: Title
-
+  note.status:
+    displayName: Status
+  note.order:
+    displayName: Order
 views:
   - type: cms
-    name: "Pages"
+    name: Pages
     filters:
       and:
         - file.folder.startsWith("pages")
     sort:
       - property: file.ctime
         direction: DESC
-    imageFormat: "cover"
+    imageFormat: cover
     showDate: true
     customizeNewButton: true
-    newNoteLocation: "pages"
-    fallbackToEmbeds: "if-empty"
+    newNoteLocation: pages
+    fallbackToEmbeds: if-empty
     propertyDisplay1: file.fullname
     showTextPreview: true
-    propertyLabels: "above"
+    propertyLabels: above
     titleProperty: note.title
     dateProperty: file.ctime
     descriptionProperty: note.description
     showTags: false
     showDraftStatus: false
   - type: cms
-    name: "Posts"
+    name: Posts
     filters:
       and:
         - file.folder.startsWith("posts")
     sort:
       - property: pubDatetime
         direction: DESC
-    imageFormat: "cover"
+    imageFormat: cover
     showDate: true
     customizeNewButton: true
-    newNoteLocation: "posts"
-    fallbackToEmbeds: "if-empty"
+    newNoteLocation: posts
+    fallbackToEmbeds: if-empty
     propertyDisplay1: file.fullname
     showTextPreview: true
-    propertyLabels: "above"
+    propertyLabels: above
     titleProperty: note.title
     dateProperty: note.pubDatetime
     descriptionProperty: note.description
@@ -96,7 +97,29 @@ views:
     draftStatusProperty: note.draft
     draftStatusReverse: false
   - type: cms
-    name: "Vault CMS Guide"
+    name: Projects
+    filters:
+      and:
+        - file.folder.startsWith("projects")
+    sort:
+      - property: order
+        direction: ASC
+    imageFormat: none
+    showDate: false
+    customizeNewButton: true
+    newNoteLocation: projects
+    fallbackToEmbeds: never
+    propertyDisplay1: note.status
+    showTextPreview: true
+    propertyLabels: above
+    titleProperty: note.title
+    descriptionProperty: note.description
+    showTags: false
+    showDraftStatus: true
+    draftStatusProperty: note.draft
+    draftStatusReverse: false
+  - type: cms
+    name: Vault CMS Guide
     filters:
       and:
         - file.folder == "/"
@@ -105,13 +128,13 @@ views:
     sort:
       - property: file.ctime
         direction: DESC
-    fallbackToEmbeds: "never"
+    fallbackToEmbeds: never
     propertyDisplay1: file.fullname
     showTextPreview: true
-    imageFormat: "none"
+    imageFormat: none
     showDate: false
     showDraftStatus: false
-    propertyLabels: "above"
+    propertyLabels: above
     titleProperty: note.title
     propertyLayout12SideBySide: false
     propertyLayout34SideBySide: false
