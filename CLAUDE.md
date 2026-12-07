@@ -24,7 +24,7 @@ Astro theme (v7.2.x). Theme updates are pulled from upstream, so keep our diffs 
 
 ## Blog posts
 
-Every post uses one of two structures; projects have a third. Templates live in `src/content/_templates/` (Obsidian core
+Every post uses one of three structures; projects have a fourth. Templates live in `src/content/_templates/` (Obsidian core
 Templates plugin: create the note with Vault CMS for the frontmatter, then "Templates: Insert template" for the body).
 `src/content/posts/obsidian-to-portfolio.md` is the reference build log.
 
@@ -35,10 +35,14 @@ Templates plugin: create the note with Vault CMS for the frontmatter, then "Temp
   day-to-day usage section after How to when the thing has a routine workflow.
 - **Opinion**: `## TL;DR` (one `[!TIP]` callout with the take) → `## Context` → `## The take` →
   `## What I'd do`.
+- **TIL** (something neat I came across, not necessarily a problem I solved): intro (1–2 lines, the
+  bit worth remembering in bold) → `## Example` (smallest code that shows it) → `## Why should you care`
+  → `## Watch out for` (version limits, catches; optional) → `## Links`. Short: no TL;DR, no
+  diagram. Tag `til`.
 - **Project** (`projects/` body, not a post): intro line → `## Stack` → `## How it works` (Mermaid)
   → `## Status`. Progress goes in posts linked with `project:`, not in the project page.
 
-Conventions for both:
+Conventions for all:
 
 - **Diagrams: always Mermaid** (```` ```mermaid ````), never ASCII art or images of diagrams.
   Rendered client-side by `src/custom/BodyEnd.astro`; Obsidian renders them natively too.
@@ -53,6 +57,12 @@ Conventions for both:
   Check every screenshot for personal data (phone, email, tokens, other sessions) before committing:
   the repo is public.
 - **Voice:** first person, concise, bullets over paragraphs, light humour. British spelling.
+- **Length** (about 230 words a minute, code included): Build log 6–8 min (max 1,800 words),
+  Opinion 2–4 min (max 900), TIL under 2 min (max 450). Count before calling a draft done; over the
+  limit means cut, not a longer post.
+- **No waffle:** every sentence must tell the reader something new. Cut throat-clearing ("Now",
+  "It's worth noting"), restatements, and code a reader doesn't need to copy (link to the file
+  instead).
 - **Frontmatter:** set `project: <slug>` when the post is an update on a project. Add 3–5 lowercase,
   hyphenated `tags`, reusing existing ones where possible (check `/tags/`).
 
@@ -72,6 +82,7 @@ Conventions for both:
 
 ## Git
 
+- **Commit and push only when I say so** (e.g. "publish"). Pushing to `main` deploys the public site.
 - Don't commit Obsidian per-machine UI state (`.obsidian/workspace*.json`).
 - Remotes: `origin` = `Mario8289/Mario8289.github.io` (my repo, public), `upstream` = `satnaing/astro-paper`.
   Pull theme updates with `git fetch upstream && git merge upstream/main`.
