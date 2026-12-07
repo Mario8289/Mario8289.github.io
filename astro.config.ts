@@ -64,6 +64,12 @@ export default defineConfig({
     },
   },
   vite: {
+    server: {
+      watch: {
+        ignored: ["**/.obsidian/**", "**/_bases/**"],
+      },
+    },
+    assetsInclude: ["**/*.base", "**/.obsidian/**", "**/_bases/**"],
     plugins: [tailwindcss()],
   },
   fonts: [

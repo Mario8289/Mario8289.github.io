@@ -31,3 +31,11 @@ public/pagefind
 
 # docker compose
 compose.override.yaml
+
+# Vault CMS / Obsidian
+# Root vault (repo opened in Obsidian by accident); the real vault is src/content
+/.obsidian/
+# Per-machine UI state in any vault
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+.ref/
