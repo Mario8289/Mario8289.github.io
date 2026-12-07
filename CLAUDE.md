@@ -39,14 +39,16 @@ Astro theme (v7.2.x). Theme updates are pulled from upstream, so keep our diffs 
 ## Git
 
 - Don't commit Obsidian per-machine UI state (`.obsidian/workspace*.json`).
-- Remotes: `origin` = `Mario8289/astro-ant` (my repo, public), `upstream` = `satnaing/astro-paper`.
+- Remotes: `origin` = `Mario8289/Mario8289.github.io` (my repo, public), `upstream` = `satnaing/astro-paper`.
   Pull theme updates with `git fetch upstream && git merge upstream/main`.
 - Repo is **public**. Obsidian plugin `data.json` files (vault-cms, image-manager, obsidian42-brat,
   editing-toolbar) have API key / token fields, currently empty. Never commit them with a key in;
   check `git diff` on those files before committing.
 
-## Before first deploy
+## Deploy
 
-- `site.url` in `astro-paper.config.ts` is a placeholder (`https://mario8289.github.io/`). Confirm host.
-  For GitHub Pages: repo named `Mario8289.github.io` serves at the root; any other repo name serves
-  at `/<repo>/` and needs `base` set in `astro.config.ts`.
+- GitHub Pages at https://mario8289.github.io/ from repo `Mario8289/Mario8289.github.io`
+  (renamed from `astro-ant`; the local folder is still `astro-ant`).
+- `.github/workflows/deploy.yml` builds and deploys on every push to `main`. It runs lint,
+  format check and the full build first, so a failing check blocks the deploy.
+- Scheduled posts only appear after the next build on or after their date.

@@ -6,6 +6,8 @@ investing and AI.
 Built with [Astro](https://astro.build/) on the [AstroPaper](https://github.com/satnaing/astro-paper)
 theme. Content is written in [Obsidian](https://obsidian.md/) using [Vault CMS](https://vaultcms.org).
 
+Live at **https://mario8289.github.io/**. Every push to `main` deploys via GitHub Actions.
+
 ## Running locally
 
 Node is managed with [mise](https://mise.jdx.dev/).

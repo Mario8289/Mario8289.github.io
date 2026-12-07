@@ -2,7 +2,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://mario8289.github.io/", // TODO: placeholder, confirm before deploying
+    url: "https://mario8289.github.io/",
     title: "Anthony Marriott",
     description: "Data, algos and agents: what I'm building and what I'm learning.",
     author: "Anthony Marriott",
