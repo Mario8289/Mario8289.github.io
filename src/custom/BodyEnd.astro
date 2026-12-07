@@ -30,7 +30,7 @@
   async function render(): Promise<void> {
     if (diagrams.length === 0) return;
     const { default: mermaid } = await import("mermaid");
-    const dark = document.documentElement.classList.contains("dark");
+    const dark = document.documentElement.dataset.theme === "dark";
     mermaid.initialize({
       startOnLoad: false,
       theme: dark ? "dark" : "neutral",
@@ -54,6 +54,6 @@
 
   new MutationObserver(() => void render()).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class"],
+    attributeFilter: ["data-theme"],
   });
 </script>

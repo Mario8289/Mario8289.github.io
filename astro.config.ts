@@ -16,6 +16,7 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
+import { rehypeRetroWindow } from "./src/utils/rehypeRetroWindow";
 import {
   inlineTocDeprecation,
   rehypeInlineToc,
@@ -49,6 +50,7 @@ export default defineConfig({
         rehypeInlineToc,
         rehypeCallouts,
         rehypeTableWrapper,
+        rehypeRetroWindow,
       ],
     }),
     // Mermaid blocks reach the page as raw text; src/custom/BodyEnd.astro renders them.
@@ -75,12 +77,22 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   fonts: [
+    // Body and code: IBM Plex Mono. Headings: Courier Prime (typewriter).
     {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
+      name: "IBM Plex Mono",
+      cssVariable: "--font-plex-mono",
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
+      weights: [400, 500, 600, 700],
+      styles: ["normal", "italic"],
+      formats: ["woff", "ttf"],
+    },
+    {
+      name: "Courier Prime",
+      cssVariable: "--font-courier-prime",
+      provider: fontProviders.google(),
+      fallbacks: ["Courier New", "monospace"],
+      weights: [400, 700],
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
     },

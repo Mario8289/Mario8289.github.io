@@ -7,28 +7,40 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  --font-app: var(--font-plex-mono);
+  --font-display: var(--font-courier-prime);
 }
 
-/* Light theme values */
+/* Light: typewriter. Cream paper, black ink, ribbon-red accent. */
 :root,
 [data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
+  --background: #f7f3e8;
+  --foreground: #1f1c17;
+  --accent: #b3261e;
   --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
+  --muted: #ebe5d6;
+  --muted-foreground: #6b6357;
+  --border: #dcd4c2;
 }
 
-/* Dark theme values */
+/* Dark: 1980s amber CRT monitor. */
 [data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  --background: #14110c;
+  --foreground: #f2d9a6;
+  --accent: #ffb000;
+  --accent-foreground: #14110c;
+  --muted: #2a241a;
+  --muted-foreground: #b39a6b;
+  --border: #4a3c24;
+}
+
+/* Typewriter headings everywhere (pages and post bodies). */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
 }
