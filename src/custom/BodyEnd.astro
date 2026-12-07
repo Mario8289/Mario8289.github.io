@@ -2,4 +2,58 @@
 // Rendered right before </body> on every page. Add your own scripts
 // or widgets here. This file is yours: AstroPaper never changes it
 // after release.
+//
+// Mermaid: ```mermaid blocks are excluded from Shiki (astro.config.ts), so they
+// arrive as <pre><code class="language-mermaid">. This renders them client-side, loads
+// mermaid only on pages that have a diagram, and re-renders on theme toggle.
 ---
+
+<script>
+  type Diagram = { el: HTMLElement; source: string };
+
+  let diagrams: Diagram[] = [];
+
+  function collect(): Diagram[] {
+    const blocks = document.querySelectorAll<HTMLElement>(
+      // Plain block (Shiki skipped it) or a highlighted one from a stale content cache.
+      'pre:has(> code.language-mermaid), pre[data-language="mermaid"]'
+    );
+    return [...blocks].map(pre => {
+      const el = document.createElement("div");
+      el.className = "mermaid-diagram my-6 flex justify-center overflow-x-auto";
+      const source = pre.querySelector("code")?.textContent ?? ""; // not the Copy button
+      pre.replaceWith(el);
+      return { el, source };
+    });
+  }
+
+  async function render(): Promise<void> {
+    if (diagrams.length === 0) return;
+    const { default: mermaid } = await import("mermaid");
+    const dark = document.documentElement.classList.contains("dark");
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: dark ? "dark" : "neutral",
+      fontFamily: "inherit",
+    });
+    await Promise.all(
+      diagrams.map(async ({ el, source }, i) => {
+        const { svg } = await mermaid.render(
+          `mermaid-${i}-${Date.now()}`,
+          source
+        );
+        el.innerHTML = svg;
+      })
+    );
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    diagrams = collect();
+    void render();
+  });
+
+  new MutationObserver(() => void render()).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+</script>

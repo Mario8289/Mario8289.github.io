@@ -51,6 +51,8 @@ export default defineConfig({
         rehypeTableWrapper,
       ],
     }),
+    // Mermaid blocks reach the page as raw text; src/custom/BodyEnd.astro renders them.
+    syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid"] },
     shikiConfig: {
       themes: { light: "min-light", dark: "night-owl" },
       defaultColor: false,
