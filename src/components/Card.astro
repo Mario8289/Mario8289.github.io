@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { getFirstImage } from "@/utils/getFirstImage";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
 import Datetime from "./Datetime.astro";
@@ -9,23 +11,47 @@ type Props = {
 } & CollectionEntry<"posts">;
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+const thumbnail = getFirstImage(Astro.props);
 
 const { title, description, ...props } = data;
 ---
 
-<li class="my-6">
-  <a
-    href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
-  >
-    <Heading transition:name={toTransitionName(id)}>
-      {title}
-    </Heading>
-  </a>
-  <Datetime {...props} />
-  <p>{description}</p>
+<li class="my-6 flex items-start gap-4">
+  <div class="min-w-0 flex-1">
+    <a
+      href={getPostUrl(id, filePath, Astro.currentLocale)}
+      class:list={[
+        "text-accent inline-block text-lg font-medium",
+        "decoration-dashed underline-offset-4 hover:underline",
+        "focus-visible:no-underline focus-visible:underline-offset-0",
+      ]}
+    >
+      <Heading transition:name={toTransitionName(id)}>
+        {title}
+      </Heading>
+    </a>
+    <Datetime {...props} />
+    <p>{description}</p>
+  </div>
+  {
+    thumbnail && (
+      <figure
+        aria-hidden="true"
+        class="border-foreground bg-background mt-1 mr-[3px] w-24 shrink-0 border shadow-[3px_3px_0_0_var(--foreground)] sm:w-36"
+      >
+        <figcaption class="bg-accent text-accent-foreground border-foreground flex items-center gap-1 border-b px-1 py-0.5 text-[9px] leading-none">
+          <span class="flex-1 truncate">{thumbnail.name}</span>
+          <span class="border-foreground bg-background size-2 border" />
+          <span class="border-foreground bg-background size-2 border" />
+          <span class="border-foreground bg-background size-2 border" />
+        </figcaption>
+        <Image
+          src={thumbnail.image}
+          alt=""
+          width={288}
+          class="h-14 w-full object-cover sm:h-20"
+        />
+      </figure>
+    )
+  }
 </li>

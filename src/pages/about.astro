@@ -6,6 +6,8 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
+// Reuse the post page's side table of contents (wide screens only).
+import PostToc from "./posts/[...slug]/_components/PostToc.astro";
 
 const about = await getEntry("pages", "about");
 
@@ -15,7 +17,8 @@ if (!about) {
   );
 }
 
-const { Content } = await render(about);
+const { Content, headings } = await render(about);
+const tocHeadings = config.features.toc ? headings : [];
 ---
 
 <Layout
@@ -28,8 +31,13 @@ const { Content } = await render(about);
 
   <Breadcrumb />
 
-  <Main pageTitle={about.data.title} class="app-prose">
-    <Content />
+  <Main pageTitle={about.data.title}>
+    <div class="post-body">
+      <PostToc headings={tocHeadings} />
+      <article id="article" class="app-prose max-w-app w-full">
+        <Content />
+      </article>
+    </div>
   </Main>
 
   <Footer />
