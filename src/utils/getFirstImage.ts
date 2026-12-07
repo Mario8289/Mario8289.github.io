@@ -9,6 +9,7 @@ const images = import.meta.glob<{ default: ImageMetadata }>(
 );
 
 const CODE_FENCE = /^(```|~~~)[\s\S]*?^\1/gm;
+const INLINE_CODE = /`[^`\n]*`/g;
 const MD_IMAGE = /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/;
 
 /**
@@ -20,7 +21,10 @@ export function getFirstImage(
 ): { image: ImageMetadata; name: string } | undefined {
   if (!post.body || !post.filePath) return undefined;
 
-  const match = post.body.replace(CODE_FENCE, "").match(MD_IMAGE);
+  const match = post.body
+    .replace(CODE_FENCE, "")
+    .replace(INLINE_CODE, "")
+    .match(MD_IMAGE);
   const src = match?.[1];
   if (!src || /^[a-z]+:/i.test(src)) return undefined; // remote images: skip
 

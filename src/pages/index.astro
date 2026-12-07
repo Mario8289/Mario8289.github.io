@@ -9,9 +9,8 @@ import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
-import Tag from "@/components/Tag.astro";
+import TopTags from "@/components/TopTags.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
-import { getTopTags } from "@/utils/getTopTags";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -24,8 +23,6 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
-// Top tags across published posts; the full list lives at /tags.
-const topTags = getTopTags(sortedPosts, 8);
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
@@ -85,29 +82,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
       }
     </section>
 
-    {
-      topTags.length > 0 && (
-        <section id="topics" class="border-border border-b py-6">
-          <ul
-            class="flex flex-wrap items-center gap-x-5 gap-y-3"
-            aria-label={t.home.topics}
-          >
-            {topTags.map(({ tag, tagName, count }) => (
-              <Tag tag={tag} tagName={`${tagName} (${count})`} size="sm" />
-            ))}
-            <li>
-              <LinkButton
-                href={getRelativeLocaleUrl(locale, "tags")}
-                class="inline-flex items-center gap-1 text-sm"
-              >
-                {t.home.allTags}
-                <IconArrowRight class="inline-block size-4 rtl:-rotate-180" />
-              </LinkButton>
-            </li>
-          </ul>
-        </section>
-      )
-    }
+    <TopTags />
 
     {
       featuredPosts.length > 0 && (
