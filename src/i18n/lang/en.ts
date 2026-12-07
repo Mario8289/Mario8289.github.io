@@ -5,6 +5,7 @@ export default {
     home: "Home",
     posts: "Posts",
     tags: "Tags",
+    projects: "Projects",
     about: "About",
     archives: "Archives",
     search: "Search",
@@ -44,6 +45,12 @@ export default {
 
     tagsTitle: "Tags",
     tagsDesc: "All the tags used in posts.",
+
+    projectsTitle: "Projects",
+    projectsDesc: "What I'm working on.",
+    projectUpdates: "Updates",
+    projectNoUpdates: "No updates yet.",
+    projectLabel: "Project",
 
     postsTitle: "Posts",
     postsDesc: "All the articles I've posted.",

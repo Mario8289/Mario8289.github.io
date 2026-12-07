@@ -3,6 +3,7 @@ export interface UIStrings {
     home: string;
     posts: string;
     tags: string;
+    projects: string;
     about: string;
     archives: string;
     search: string;
@@ -43,6 +44,12 @@ export interface UIStrings {
 
     tagsTitle: string;
     tagsDesc: string;
+
+    projectsTitle: string;
+    projectsDesc: string;
+    projectUpdates: string;
+    projectNoUpdates: string;
+    projectLabel: string;
 
     postsTitle: string;
     postsDesc: string;

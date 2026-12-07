@@ -1,5 +1,11 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import {
+  type CollectionEntry,
+  getCollection,
+  getEntry,
+  render,
+} from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import PostLayout from "@/layouts/PostLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -16,6 +22,7 @@ import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import PostToc from "./_components/PostToc.astro";
 import PostEnd from "@/custom/PostEnd.astro";
+import { useTranslations } from "@/i18n";
 import config from "@/config";
 
 export async function getStaticPaths() {
@@ -74,7 +81,16 @@ const {
   tags,
   hideEditPost,
   hideToc,
+  project: projectRef,
 } = post.data;
+
+const project = projectRef ? await getEntry(projectRef) : undefined;
+if (projectRef && !project) {
+  throw new Error(
+    `Post "${post.id}" has project "${projectRef.id}", but no such file exists in src/content/projects/`
+  );
+}
+const t = useTranslations(locale);
 
 const { Content, headings } = await render(post);
 const tocHeadings = config.features.toc && !hideToc ? headings : [];
@@ -137,6 +153,20 @@ const ogImage = ogImageUrl
       </span>
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
+
+    {
+      project && (
+        <p class="text-sm">
+          {t.pages.projectLabel}:{" "}
+          <a
+            href={getRelativeLocaleUrl(locale, `projects/${project.id}/`)}
+            class="text-accent decoration-dashed underline-offset-4 hover:underline"
+          >
+            {project.data.title}
+          </a>
+        </p>
+      )
+    }
 
     <div class="post-body mt-8">
       <PostToc headings={tocHeadings} />
